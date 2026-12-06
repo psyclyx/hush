@@ -42,7 +42,9 @@ people set themselves: your Signal nicknames first, then your contact
 (address-book) names and group names, then profile names. So if a stranger's
 profile name is the same as your contact name for someone, the contact name
 wins. A real collision lists the matches with the last digits of each number. Without a duration, a block
-lasts until you unblock. Blocking again updates the block. Blocks end
+lasts until you unblock. Blocking a person covers only your 1:1 chat with
+them, not groups you share. Blocking a group covers everyone in it. Blocking
+again updates the block. Blocks end
 silently when they expire.
 
 Your commands and hush's `[hush]` answers clear themselves from Note to Self

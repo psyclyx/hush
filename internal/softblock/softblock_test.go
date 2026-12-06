@@ -564,6 +564,19 @@ func TestGroupBlock(t *testing.T) {
 	}
 }
 
+// Blocking a person covers your 1:1 chat only, not groups you share.
+func TestPersonBlockSkipsGroups(t *testing.T) {
+	h := setup(t)
+	h.cmd("/hush block Bob")
+	m := msg(bob, 111, "group msg")
+	m.Envelope.DataMessage.GroupInfo = &signal.GroupInfo{GroupID: groupID}
+	before := len(h.f.calls)
+	h.d.Handle(h.ctx, m)
+	if len(h.f.calls) != before {
+		t.Fatalf("person block caught a group message: %s", h.f.methods())
+	}
+}
+
 func TestEditDeletesOriginal(t *testing.T) {
 	h := setup(t)
 	h.cmd("/hush block Bob")
