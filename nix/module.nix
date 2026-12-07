@@ -152,16 +152,23 @@ in
         # --scrub-log: no numbers, uuids or group ids in the journal.
         # --ignore-*: download nothing hush doesn't need.
         # Never --send-read-receipts: the other side must not see "read".
+        # --no-receive-stdout: by default the daemon also prints every
+        # received message (sender, body) to stdout — i.e. the journal.
+        # --scrub-log doesn't touch that; it only scrubs the logger.
         ExecStart = lib.concatStringsSep " " [
           signalCli
           "--scrub-log"
           "--config ${signalDir}"
           "daemon"
+          "--no-receive-stdout"
           "--socket ${socket}"
           "--ignore-stories"
           "--ignore-avatars"
           "--ignore-stickers"
         ];
+        # Belt and braces: hush talks to it over the socket only, so nothing
+        # on stdout is ever needed. Logs (scrubbed) stay on stderr.
+        StandardOutput = "null";
         Restart = "always";
         RestartSec = 10;
       };
